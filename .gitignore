@@ -19,3 +19,4 @@ gateway/.flows*.json.backup
 iot-node/.pio/
 iot-node/build/
 gateway/.dev/
+docs/tools/out/

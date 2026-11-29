@@ -13,6 +13,10 @@
 - [Command List – webová aplikace](03-application-model/command-list-webapp.md) – místnosti, zařízení, scénář, hádanky, řízení hry
 - [Command List – gateway](03-application-model/command-list-gateway.md) – registrace, konfigurace, heartbeat, odesílání dat, povely
 
+## Podstránky (návrh frontendu)
+
+- [Návrh frontendu](03-application-model/frontend.md) – vstupní bod, 6 rout, 19 komponent, props, pravidla zobrazení podle profilu (generuje `docs/tools/build-frontend-docs.mjs`)
+
 ## Podstránky (technické řešení IoT)
 
 - [Hardware IoT Node a gateway](03-application-model/iot-hardware.md) – součástky, piny, zapojení (podle datasheetů, k ověření)

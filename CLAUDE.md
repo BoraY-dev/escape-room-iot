@@ -112,6 +112,9 @@ Aktéři: **Provozovatel**, **Game master**, **Hráč** (jen fyzicky ovládá p�
 | Databáze gateway | Uzel `node-red-node-sqlite` (zadání: „rozšíření Node-RED pro databázi“); všechny zápisy přes jediné „DB dotaz“ / „DB transakce“ (link call), vícetabulkové změny jako jedna dávka `BEGIN…COMMIT`, při chybě ROLLBACK | Varianta B zvolená 19. 11.; odpovídá zadání, zápisy se neprokládají |
 | Zdroj flow | `gateway/flows.json` se generuje (`npm run build`) z `src/functions/*.js` a knihovny `src/lib/gw.js`; knihovna se při startu vloží do globálního kontextu | Kód čitelný a revidovatelný v gitu, výpočty testované (`npm test`) |
 | Hosting | Backend na **Render** (free, Frankfurt, Blueprint `render.yaml`, nasazuje se z `main`), databáze **MongoDB Atlas M0** (Frankfurt); `JWT_SECRET` generuje Render, `MONGODB_URI` jen v Renderu a lokálním `.env` | Zdarma, HTTPS automaticky, oba ve stejném regionu; free služba usíná po 15 min, heartbeat gateway ji drží vzhůru. Adresa: https://escape-room-iot-api.onrender.com |
+| Frontend – routy | Jeden vstupní bod (webová aplikace), 6 rout: `/login`, `/`, `/rooms/:roomId`, `/rooms/:roomId/scenario`, `/rooms/:roomId/game`, `*`; React Router, `ProtectedRoute` podle profilu | Kopíruje Application Profiles a commandy; game master místnosti a scénář jen čte |
+| Frontend – přihlášení a data | JWT v `sessionStorage`, 401 = odhlášení; `game/getCurrent` à 2 s s `eventsSince`, přehled místností a zařízení à 10 s | Token zmizí se zavřením karty; polling podle dřívějšího rozhodnutí o živém přehledu |
+| Zdroj návrhu frontendu | `docs/tools/build-frontend-docs.mjs` generuje `frontend.md` i stránky uuMK (User view entry points, Routes, Components) s diagramy | Jeden zdroj pravdy pro repozitář i uuMK |
 | Token gateway | V lokální SQLite (`kv`), soubor jen pro účet služby (`UMask=0077`); vlastní credentials uzel je rozšíření | Základní implementace; token se nedostane do dashboardu, logů ani fronty |
 
 ## Milníky
@@ -126,7 +129,7 @@ Aktéři: **Provozovatel**, **Game master**, **Hráč** (jen fyzicky ovládá p�
 | 7 | Navrženo technické řešení IoT části | 2 | ✅ (PR #2) |
 | 7 | Základní implementace backendu | 2 | ✅ (`server/`, testy `npm test`) |
 | 8 | Základní implementace IoT části (node, gateway) | 2 | ✅ firmware 1.1 na prototypu, gateway (Node-RED) na RPi s autostartem; celá hra ověřena přes flow proti cloudu (22. 11.) |
-| 9 | Návrh frontendu (routy, komponenty) | **4** | ⬜ |
+| 9 | Návrh frontendu (routy, komponenty) | **4** | 🔶 návrh hotový (`frontend.md`, 6 rout, 19 komponent), čeká na vložení do uuMK a kontrolu Lukášem |
 | 10 | Základní implementace frontendu | 2 | ⬜ |
 | 12 | Nasazení aplikace v cloudu | 2 | 🔶 backend nasazený (Render + Atlas, 20. 11.), frontend zatím ne |
 
