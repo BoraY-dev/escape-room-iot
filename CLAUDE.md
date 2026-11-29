@@ -129,7 +129,7 @@ Aktéři: **Provozovatel**, **Game master**, **Hráč** (jen fyzicky ovládá p�
 | 7 | Navrženo technické řešení IoT části | 2 | ✅ (PR #2) |
 | 7 | Základní implementace backendu | 2 | ✅ (`server/`, testy `npm test`) |
 | 8 | Základní implementace IoT části (node, gateway) | 2 | ✅ firmware 1.1 na prototypu, gateway (Node-RED) na RPi s autostartem; celá hra ověřena přes flow proti cloudu (22. 11.) |
-| 9 | Návrh frontendu (routy, komponenty) | **4** | 🔶 návrh hotový (`frontend.md`, 6 rout, 19 komponent), čeká na vložení do uuMK a kontrolu Lukášem |
+| 9 | Návrh frontendu (routy, komponenty) | **4** | ✅ v uuMK (User view entry points, Routes, Components), zdroj `frontend.md`; kontrola Lukášem |
 | 10 | Základní implementace frontendu | 2 | ⬜ |
 | 12 | Nasazení aplikace v cloudu | 2 | 🔶 backend nasazený (Render + Atlas, 20. 11.), frontend zatím ne |
 

@@ -37,9 +37,9 @@ kardinality v diagramu produktů vyjadřují typy čar; Data binding je zatím t
 | Application Profiles | Role Profiles (Operators, GameMasters, Gateways), Role Group Profiles, matice oprávnění vč. `user/login` | 6 | ✅ (aktualizováno 19. 11.) |
 | Persistence Layer | Schema Diagram, Schema, Limit List, DAO Method List | 6 | ✅ (19. 11.: `lastValue.occurredAt`) |
 | Command List | uuCommand (Basic Info + algoritmus): `user/login`, 20 commandů webové aplikace (room, device, scenario, puzzle, game), 9 commandů gateway | 6 | ⚠️ 22. 11.: webové commandy na stránce chyběly – vložit celou stránku `command-list-cela-stranka.txt` |
-| User view entry points | vstupní bod Webová aplikace: diagram navigace a tabulka 6 rout | 9 | ⚠️ připraveno (`frontend.md`), vložit `user-view-entry-points-cela-stranka.txt` |
-| Routes | 6 rout: Basic Info, props, Component Diagram (uuDraw), Component Render | 9 | ⚠️ připraveno, vložit `routes-cela-stranka.txt` |
-| Components | 19 komponent: Basic Info, props, Component Diagram (uuDraw), Component Render | 9 | ⚠️ připraveno, vložit `components-cela-stranka.txt` |
+| User view entry points | vstupní bod Webová aplikace: diagram navigace a tabulka 6 rout | 9 | ✅ (28. 11.) |
+| Routes | 6 rout: Basic Info, props, Component Diagram (uuDraw), Component Render | 9 | ✅ (28. 11.) |
+| Components | 19 komponent: Basic Info, props, Component Diagram (uuDraw), Component Render | 9 | ✅ (28. 11.) |
 | IoT Gateway | Node-RED flow, downsampling, fronta, retence; diagramy v uuDraw (struktura flow, 3 sekvenční) | 7 | ⚠️ 22. 11.: doplněna kap. 10a (rozšíření) – vložit znovu `iot-gateway-cela-stranka.txt` |
 | IoT Node | hardware podle skutečného prototypu (19. 11.), firmware, formát zpráv; diagramy v uuDraw (zapojení, DHT11, tlačítka, LED, topologie, smyčka firmwaru) | 7 | ⚠️ 22. 11.: firmware 1.1 a protokol kap. 9 (rozšíření) – vložit znovu `iot-node-cela-stranka.txt` |
 
@@ -50,7 +50,6 @@ kardinality v diagramu produktů vyjadřují typy čar; Data binding je zatím t
 3. Business Model → Processes: procesní diagram.
 4. Business Model → Products: atributy produktů („Product Name / Attributes“) *(týden 6)*.
 5. Application Model → Application Profiles, Persistence Layer, Command List *(týden 6)*.
-6. Application Model → User view entry points, Routes, Components *(týden 9)*.
 
 ## Tipy k editaci uuMK (ověřeno 2. 11. 2026)
 
