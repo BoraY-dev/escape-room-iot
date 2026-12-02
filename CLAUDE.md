@@ -115,6 +115,7 @@ Aktéři: **Provozovatel**, **Game master**, **Hráč** (jen fyzicky ovládá p�
 | Frontend – routy | Jeden vstupní bod (webová aplikace), 6 rout: `/login`, `/`, `/rooms/:roomId`, `/rooms/:roomId/scenario`, `/rooms/:roomId/game`, `*`; React Router, `ProtectedRoute` podle profilu | Kopíruje Application Profiles a commandy; game master místnosti a scénář jen čte |
 | Frontend – přihlášení a data | JWT v `sessionStorage`, 401 = odhlášení; `game/getCurrent` à 2 s s `eventsSince`, přehled místností a zařízení à 10 s | Token zmizí se zavřením karty; polling podle dřívějšího rozhodnutí o živém přehledu |
 | Zdroj návrhu frontendu | `docs/tools/build-frontend-docs.mjs` generuje `frontend.md` i stránky uuMK (User view entry points, Routes, Components) s diagramy | Jeden zdroj pravdy pro repozitář i uuMK |
+| Základ frontendu (milník 10) | React Router 6, vlastní tenký API klient (`api.get/post`, `ApiError` s `uuAppErrorMap`), hooky `usePolling` / `useAction`, vlastní CSS bez UI knihovny; `dev:memory` zakládá demo místnost se simulovanou gateway | Málo závislostí, kolegové se nemusí učit knihovnu; demo data umožní vyvíjet všechny routy bez HW |
 | Token gateway | V lokální SQLite (`kv`), soubor jen pro účet služby (`UMask=0077`); vlastní credentials uzel je rozšíření | Základní implementace; token se nedostane do dashboardu, logů ani fronty |
 
 ## Milníky
