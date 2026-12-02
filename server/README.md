@@ -21,6 +21,10 @@ npm run dev                 # http://localhost:3000/health
 
 Demo účty `npm run dev:memory` (jen lokálně, data po ukončení zmizí):
 `operator@demo.local` a `gamemaster@demo.local`, heslo `demo-heslo-123`.
+Navíc se založí „Demo místnost“ se simulovanou gateway (heartbeat à 30 s, 7 zařízení jako prototyp,
+3 hádanky) a „Prázdná místnost“ bez gateway – viz `scripts/dev-seed.js`. Hru v Demo místnosti lze
+resetovat, spustit i ručně řešit; události ze zařízení simulovaná gateway neposílá.
+Po restartu se ve frontendu odhlaste a přihlaste znovu – starý token ukazuje na zaniklou provozovnu.
 
 ## Ovládání hry z příkazové řádky (před frontendem)
 
