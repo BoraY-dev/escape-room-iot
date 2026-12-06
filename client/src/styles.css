@@ -40,6 +40,7 @@ a { color: var(--primary); }
 .form { display: flex; flex-direction: column; gap: 12px; }
 label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; }
 input, select, textarea { font: inherit; padding: 8px; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+input:disabled, select:disabled, textarea:disabled { background: var(--bg); color: var(--muted); }
 button { font: inherit; padding: 8px 14px; border: 1px solid var(--border); border-radius: 6px; background: #fff; cursor: pointer; }
 button:disabled { opacity: 0.5; cursor: not-allowed; }
 button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
@@ -94,6 +95,25 @@ th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border);
 .inline-edit { display: flex; gap: 6px; align-items: center; }
 .inline-edit input { min-width: 0; padding: 4px 8px; }
 .inline-edit button { padding: 4px 10px; }
+
+/* scénář (ScenarioEditor) */
+.dialog-wide { max-width: 760px; max-height: calc(100vh - 32px); overflow-y: auto; }
+.form-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+.form-row .grow { flex: 1; min-width: 200px; }
+.input-order { width: 110px; }
+.puzzle-card { margin-bottom: 12px; }
+.puzzle-card .section-head { margin-bottom: 8px; }
+.puzzle-order { color: var(--muted); }
+.rule-list { margin: 0; padding-left: 20px; }
+.rule-list li { margin: 4px 0; }
+.rule { position: relative; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.rule legend { font-size: 0.9rem; font-weight: 600; padding: 0 4px; }
+.rule-remove { position: absolute; top: -2px; right: 12px; background: var(--surface) !important; padding: 0 4px !important; }
+.rule-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.rule-row select { max-width: 100%; }
+.rule-label { min-width: 36px; color: var(--muted); }
+.rule-value { width: 90px; }
+.rule-problem { color: var(--danger); font-size: 0.85rem; margin: 0; }
 
 /* dočasná kostra rout */
 .placeholder { border: 2px dashed var(--border); border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; background: var(--surface); }
