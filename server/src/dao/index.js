@@ -18,13 +18,17 @@ export const userDao = {
   getByEmail: (email) => User.findOne({ email: String(email).toLowerCase().trim() }).lean(),
 };
 
+// Řazení názvů podle češtiny (Č za C, velikost písmen nerozhoduje) a čísel podle hodnoty (node2 < node10).
+// Collation u dotazu → správné pořadí i napříč stránkami room/list.
+const CS_COLLATION = { locale: "cs", strength: 2, numericOrdering: true };
+
 export const roomDao = {
   create: (room) => Room.create(room),
   get: (venueId, id) => Room.findOne({ _id: id, venueId }).lean(),
   // pro gateway: místnost je daná tokenem, ne vstupem
   getById: (id, session) => Room.findById(id).session(session ?? null).lean(),
   list: (venueId, pageIndex, pageSize) =>
-    Room.find({ venueId }).sort({ name: 1, _id: 1 }).skip(pageIndex * pageSize).limit(pageSize).lean(),
+    Room.find({ venueId }).sort({ name: 1, _id: 1 }).collation(CS_COLLATION).skip(pageIndex * pageSize).limit(pageSize).lean(),
   count: (venueId) => Room.countDocuments({ venueId }),
   existsByName: (venueId, name, exceptId) =>
     Room.exists({ venueId, name, ...(exceptId && { _id: { $ne: exceptId } }) }),
@@ -84,7 +88,7 @@ export const gameDao = {
 
 export const deviceDao = {
   get: (venueId, id) => Device.findOne({ _id: id, venueId }).lean(),
-  listByRoom: (roomId) => Device.find({ roomId }).sort({ name: 1, _id: 1 }).lean(),
+  listByRoom: (roomId) => Device.find({ roomId }).sort({ name: 1, _id: 1 }).collation(CS_COLLATION).lean(),
   listByRooms: (roomIds) => Device.find({ roomId: { $in: roomIds } }, { roomId: 1, lastSeenAt: 1 }).lean(),
   countByRoom: (roomId) => Device.countDocuments({ roomId }),
   getManyInRoom: (roomId, ids) => (ids.length ? Device.find({ roomId, _id: { $in: ids } }).lean() : []),

@@ -259,3 +259,25 @@ describe("řízení hry", () => {
     assert.ok(reset.body.uuAppErrorMap["escape-room-iot/game/reset/gatewayOffline"]);
   });
 });
+
+describe("úpravy podle review frontendu", () => {
+  test("scenario/update: hintDeviceId null tlačítko pro nápovědu zruší", async () => {
+    const set = await post("/scenario/update", t.op, { roomId, hintDeviceId: dev["node1.btn1"] });
+    assert.equal(set.status, 200);
+    assert.equal(set.body.hintDeviceId, dev["node1.btn1"]);
+    const unset = await post("/scenario/update", t.op, { roomId, hintDeviceId: null });
+    assert.equal(unset.status, 200);
+    assert.equal(unset.body.hintDeviceId, null);
+    assert.equal(unset.body.revision, set.body.revision + 1); // gateway si změnu stáhne
+  });
+
+  test("room/list a device/list řadí názvy česky", async () => {
+    for (const name of ["Zahrada", "Čarodějova věž", "cela 10", "Cela 2"]) await post("/room/create", t.op, { name });
+    const names = (await get("/room/list", t.op)).body.itemList.map((r) => r.name);
+    assert.deepEqual(names, ["Cela 2", "cela 10", "Čarodějova věž", "Pirátská kajuta", "Zahrada"]);
+
+    await post("/device/update", t.op, { id: dev["node1.btn2"], name: "Červené tlačítko" });
+    const devices = (await get("/device/list", t.op, { roomId })).body.itemList.map((d) => d.name);
+    assert.ok(devices.indexOf("Červené tlačítko") < devices.indexOf("node1.acc1"), devices.join(", "));
+  });
+});

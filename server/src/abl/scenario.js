@@ -106,13 +106,15 @@ export const scenarioCommands = [
   {
     name: "scenario/update",
     profiles: OPERATORS,
-    dtoInType: shape({ roomId: id().isRequired(), timeLimitMin: integer(5, 240), hintDeviceId: id() }),
+    dtoInType: shape({ roomId: id().isRequired(), timeLimitMin: integer(5, 240), hintDeviceId: id().isNullable() }),
     async handler(dtoIn, { session }) {
       const room = await loadRoom(session, dtoIn.roomId);
       await ensureNoGameInProgress(room._id);
       const set = {};
       if (dtoIn.timeLimitMin !== undefined) set.timeLimitMin = dtoIn.timeLimitMin;
-      if (dtoIn.hintDeviceId !== undefined) {
+      if (dtoIn.hintDeviceId === null) {
+        set.hintDeviceId = null; // místnost nebude mít tlačítko pro nápovědu
+      } else if (dtoIn.hintDeviceId !== undefined) {
         const [device] = await deviceDao.getManyInRoom(room._id, [dtoIn.hintDeviceId]);
         if (!device) throw Errors.doesNotExist("device", { deviceId: dtoIn.hintDeviceId });
         if (device.type !== "button") throw new AppError("deviceTypeMismatch", 400, "Hint device must be a button.", { deviceId: dtoIn.hintDeviceId });

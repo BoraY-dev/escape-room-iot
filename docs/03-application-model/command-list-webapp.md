@@ -344,7 +344,7 @@ const scenarioGetDtoInType = shape({ roomId: id().isRequired() });
 const scenarioUpdateDtoInType = shape({
   roomId:       id().isRequired(),
   timeLimitMin: integer(5, 240),
-  hintDeviceId: id()             // tlačítko, kterým hráči žádají o nápovědu (US16)
+  hintDeviceId: id().isNullable() // tlačítko, kterým hráči žádají o nápovědu (US16); null = bez tlačítka
 });
 ```
 
@@ -352,6 +352,7 @@ const scenarioUpdateDtoInType = shape({
 
 **Kroky:** zvaliduje dtoIn, zkontroluje `gameInProgress`, ověří, že `hintDeviceId` je tlačítko
 ve stejné místnosti (`deviceDoesNotExist`, `deviceTypeMismatch`), uloží a zvýší `revision`.
+`hintDeviceId: null` tlačítko pro nápovědu zruší (nevynechaný klíč – vynechaný hodnotu nemění).
 
 ### puzzle/create
 

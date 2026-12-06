@@ -11,7 +11,10 @@ function makeType(check) {
   return {
     check,
     required: false,
+    nullable: false,
     isRequired() { return { ...this, required: true }; },
+    // null je platná hodnota (např. zrušení tlačítka pro nápovědu) a předá se do abl
+    isNullable() { return { ...this, nullable: true }; },
   };
 }
 
@@ -83,6 +86,7 @@ export const shape = (spec = {}) => makeType((v, path, ctx) => {
 });
 
 function checkValue(type, value, path, ctx) {
+  if (value === null && type.nullable) return null;
   if (value === undefined || value === null) {
     if (type.required) fail(ctx, path, "is required");
     return undefined;
