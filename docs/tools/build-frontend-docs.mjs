@@ -86,7 +86,7 @@ const routes = [
     profiles: "Operators (GameMasters jen čtení)",
     useCases: "US04, US16 (BUC03)",
     description: "Editor scénáře: časový limit, tlačítko pro nápovědu a hádanky složené z pravidel „když – pak“ (spouštěcí zařízení a událost, podmínka, akce). Každá změna zvýší revizi scénáře a gateway si pravidla stáhne.",
-    commands: ["scenario/get", "device/list (zařízení pro výběr v pravidlech)", "scenario/update", "puzzle/create", "puzzle/update", "puzzle/delete"],
+    commands: ["scenario/get", "room/get (běžící hra zamyká úpravy)", "device/list (zařízení pro výběr v pravidlech)", "scenario/update", "puzzle/create", "puzzle/update", "puzzle/delete"],
     props: [
       { name: "roomId", type: "string (ObjectId)", default: "–", desc: "Id místnosti z URL." },
     ],

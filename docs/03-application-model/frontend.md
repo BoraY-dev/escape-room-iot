@@ -130,7 +130,7 @@ Editor scénáře: časový limit, tlačítko pro nápovědu a hádanky složen�
 
 - **Profily:** Operators (GameMasters jen čtení)
 - **Use cases:** US04, US16 (BUC03)
-- **Commandy:** `scenario/get`, `device/list (zařízení pro výběr v pravidlech)`, `scenario/update`, `puzzle/create`, `puzzle/update`, `puzzle/delete`
+- **Commandy:** `scenario/get`, `room/get (běžící hra zamyká úpravy)`, `device/list (zařízení pro výběr v pravidlech)`, `scenario/update`, `puzzle/create`, `puzzle/update`, `puzzle/delete`
 
 **Props**
 
@@ -539,6 +539,7 @@ Potvrzení nevratné akce (smazání místnosti, gateway nebo hádanky, ukončen
 | gateway/create | RoomDetail |
 | gateway/delete | RoomDetail |
 | scenario/get | ScenarioEditor |
+| room/get | ScenarioEditor |
 | device/list | ScenarioEditor |
 | scenario/update | ScenarioEditor |
 | puzzle/create | ScenarioEditor |
