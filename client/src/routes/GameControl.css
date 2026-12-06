@@ -1,0 +1,15 @@
+.game-control { display: grid; gap: 16px; }
+.game-control h3 { margin: 0 0 8px; font-size: 1rem; }
+.game-control p:last-child { margin-bottom: 0; }
+.game-timer { text-align: center; }
+.game-clock { font-size: clamp(2.5rem, 8vw, 4rem); font-variant-numeric: tabular-nums; font-weight: 700; }
+.game-timer-urgent { border: 2px solid var(--danger); color: var(--danger); }
+.game-puzzles { display: grid; gap: 12px; }
+.game-puzzle { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.game-puzzle-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.game-checkbox { flex-direction: row; align-items: center; }
+.game-alerts { margin-top: 12px; }
+.game-hint { border-left: 6px solid var(--orange); font-size: 1.1rem; }
+.game-events { list-style: none; padding: 0; margin: 0; max-height: 480px; overflow-y: auto; }
+.game-events li { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 12px 0; border-top: 1px solid var(--border); overflow-wrap: anywhere; }
+.game-events time { color: var(--muted); font-size: 0.9rem; min-width: 165px; }
