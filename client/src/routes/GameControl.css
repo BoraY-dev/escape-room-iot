@@ -1,15 +1,35 @@
 .game-control { display: grid; gap: 16px; }
 .game-control h3 { margin: 0 0 8px; font-size: 1rem; }
 .game-control p:last-child { margin-bottom: 0; }
-.game-timer { text-align: center; }
-.game-clock { font-size: clamp(2.5rem, 8vw, 4rem); font-variant-numeric: tabular-nums; font-weight: 700; }
-.game-timer-urgent { border: 2px solid var(--danger); color: var(--danger); }
-.game-puzzles { display: grid; gap: 12px; }
-.game-puzzle { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--border); flex-wrap: wrap; }
+
+/* časovač – hlavní prvek obrazovky game mastera */
+.game-timer {
+  text-align: center; padding: 28px 20px;
+  background:
+    radial-gradient(600px 200px at 50% 0%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 70%),
+    var(--surface);
+}
+.game-timer h2 { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 4px; }
+.game-clock { font-size: clamp(3rem, 10vw, 5.5rem); font-variant-numeric: tabular-nums; font-weight: 750; letter-spacing: -0.03em; line-height: 1.1; }
+.game-timer p { color: var(--muted); margin: 8px 0 0; }
+.game-timer-urgent { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger), var(--shadow-md); }
+.game-timer-urgent .game-clock { color: var(--danger); animation: game-pulse 1s ease-in-out infinite; }
+@keyframes game-pulse { 50% { opacity: 0.55; } }
+
+/* hádanky */
+.game-puzzles { display: grid; gap: 0; }
+.game-puzzle { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.game-puzzle:first-child { border-top: none; }
 .game-puzzle-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.game-checkbox { flex-direction: row; align-items: center; }
+.game-checkbox { flex-direction: row; align-items: center; font-weight: 400; color: var(--muted); }
+
+/* upozornění – žádost o nápovědu musí být vidět na první pohled */
 .game-alerts { margin-top: 12px; }
-.game-hint { border-left: 6px solid var(--orange); font-size: 1.1rem; }
+.game-hint { font-size: 1.05rem; font-weight: 600; border-left-width: 6px; animation: game-hint-in 0.3s ease-out; }
+@keyframes game-hint-in { from { transform: translateX(-6px); opacity: 0; } }
+
+/* události */
 .game-events { list-style: none; padding: 0; margin: 0; max-height: 480px; overflow-y: auto; }
-.game-events li { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 12px 0; border-top: 1px solid var(--border); overflow-wrap: anywhere; }
-.game-events time { color: var(--muted); font-size: 0.9rem; min-width: 165px; }
+.game-events li { display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 10px 4px; border-top: 1px solid var(--border); overflow-wrap: anywhere; font-size: 0.9rem; }
+.game-events li:first-child { border-top: none; }
+.game-events time { color: var(--muted); font-size: 0.85rem; min-width: 165px; font-variant-numeric: tabular-nums; }
