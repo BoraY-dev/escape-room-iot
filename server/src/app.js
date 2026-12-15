@@ -1,6 +1,7 @@
 // Express aplikace: zaregistruje všechny commandy. Odděleno od index.js, aby ji testy mohly volat bez spuštění serveru.
 import express from "express";
 import cors from "cors";
+import { config } from "./config.js";
 import { registerCommand } from "./command.js";
 import { userCommands } from "./abl/user.js";
 import { roomCommands } from "./abl/room.js";
@@ -14,7 +15,9 @@ export const commands = [...userCommands, ...roomCommands, ...deviceCommands, ..
 export function createApp() {
   const app = express();
   app.set("trust proxy", 1); // za proxy cloudového hostingu (HTTPS končí na proxy) – kvůli IP v rate limitu
-  app.use(cors());
+  // CORS řeší jen prohlížeč; gateway posílá požadavky bez hlavičky Origin, takže ji seznam neomezuje.
+  // Bez CORS_ORIGINS (lokální vývoj, testy) smí API volat každá stránka.
+  app.use(cors(config.corsOrigins.length ? { origin: config.corsOrigins } : undefined));
   app.use(express.json({ limit: "256kb" }));
 
   app.get("/health", (req, res) => {

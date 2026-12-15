@@ -14,6 +14,8 @@ export const config = {
   mongodbUri: process.env.MONGODB_URI,
   jwtSecret: jwtSecret(),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || "12h",
+  // Adresy webů, ze kterých smí prohlížeč volat API (čárkou oddělené); prázdné = všechny
+  corsOrigins: (process.env.CORS_ORIGINS ?? "").split(",").map((o) => o.trim().replace(/\/+$/, "")).filter(Boolean),
 
   // Rozhodnutí návrhu (Command List pro gateway, kap. 1)
   heartbeatIntervalSec: 30,

@@ -116,6 +116,7 @@ Aktéři: **Provozovatel**, **Game master**, **Hráč** (jen fyzicky ovládá p�
 | Frontend – přihlášení a data | JWT v `sessionStorage`, 401 = odhlášení; `game/getCurrent` à 2 s s `eventsSince`, přehled místností a zařízení à 10 s | Token zmizí se zavřením karty; polling podle dřívějšího rozhodnutí o živém přehledu |
 | Zdroj návrhu frontendu | `docs/tools/build-frontend-docs.mjs` generuje `frontend.md` i stránky uuMK (User view entry points, Routes, Components) s diagramy | Jeden zdroj pravdy pro repozitář i uuMK |
 | Základ frontendu (milník 10) | React Router 6, vlastní tenký API klient (`api.get/post`, `ApiError` s `uuAppErrorMap`), hooky `usePolling` / `useAction`, vlastní CSS bez UI knihovny; `dev:memory` zakládá demo místnost se simulovanou gateway | Málo závislostí, kolegové se nemusí učit knihovnu; demo data umožní vyvíjet všechny routy bez HW |
+| Hosting frontendu | **Render Static Site** `escape-room-iot-web` ve stejném Blueprintu (`npm ci && npm run build`, `dist`, přesměrování `/* → /index.html`, `VITE_API_URL` při buildu); CORS API jen pro adresu frontendu a `localhost:5173` (`CORS_ORIGINS`) | Zdarma, neusíná (CDN), nasazuje se z `main` jako backend; gateway CORS neomezuje (posílá bez Origin). Adresa: https://escape-room-iot-web.onrender.com |
 | Token gateway | V lokální SQLite (`kv`), soubor jen pro účet služby (`UMask=0077`); vlastní credentials uzel je rozšíření | Základní implementace; token se nedostane do dashboardu, logů ani fronty |
 
 ## Milníky

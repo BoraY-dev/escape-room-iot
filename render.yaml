@@ -1,6 +1,7 @@
-# Render Blueprint – nasazení backendu (https://render.com/docs/blueprint-spec)
-# Render podle tohoto souboru založí webovou službu z větve main a při každém pushi ji nasadí znovu.
+# Render Blueprint – nasazení backendu a frontendu (https://render.com/docs/blueprint-spec)
+# Render podle tohoto souboru založí obě služby z větve main a při každém pushi je nasadí znovu.
 services:
+  # Backend (Express.js) – https://escape-room-iot-api.onrender.com
   - type: web
     name: escape-room-iot-api
     runtime: node
@@ -23,3 +24,27 @@ services:
         generateValue: true      # náhodný tajný klíč vygeneruje Render, nikdo ho nemusí znát
       - key: MONGODB_URI
         sync: false              # zadává se ručně v Renderu, do repozitáře nepatří
+      - key: CORS_ORIGINS        # odkud smí prohlížeč volat API (gateway se to netýká)
+        value: https://escape-room-iot-web.onrender.com,http://localhost:5173
+
+  # Frontend (React + Vite) – statické soubory na CDN, neusíná – https://escape-room-iot-web.onrender.com
+  - type: web
+    name: escape-room-iot-web
+    runtime: static
+    rootDir: client
+    branch: main
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    autoDeploy: true
+    envVars:
+      - key: VITE_API_URL        # Vite ji vloží do kódu při buildu
+        value: https://escape-room-iot-api.onrender.com
+    routes:
+      # React Router řeší adresy v prohlížeči – každá cesta (i po F5 na /rooms/…) vrátí index.html
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Frame-Options    # aplikaci nejde vložit do cizí stránky (ochrana proti clickjackingu)
+        value: DENY
