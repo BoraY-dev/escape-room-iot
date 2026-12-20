@@ -16,6 +16,10 @@ export default function PuzzleCard({ puzzle, devicesById = {}, readOnly = false,
         )}
       </div>
       {puzzle.description && <p className="room-description muted">{puzzle.description}</p>}
+      {puzzle.allWithinSec != null && (
+        <p><strong>Všechna pravidla (AND)</strong> · {puzzle.allWithinSec
+          ? `do ${puzzle.allWithinSec} s od první podmínky` : "bez limitu"} · akce až po splnění všech pravidel</p>
+      )}
       <ul className="rule-list">
         {puzzle.ruleList.map((rule, i) => <li key={i}>{describeRule(rule, devicesById)}</li>)}
       </ul>

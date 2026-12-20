@@ -34,7 +34,6 @@ export default function RoomDetail() {
     return (
       <AppLayout title="Místnost nenalezena" breadcrumbs={[{ label: "Místnosti", to: "/" }, { label: "Nenalezeno" }]}>
         <p>Místnost neexistuje nebo nepatří vaší provozovně.</p>
-        <Link to="/">Zpět na přehled místností</Link>
       </AppLayout>
     );
   }
@@ -96,9 +95,9 @@ export default function RoomDetail() {
           <section className="card section">
             {data.description ? <p className="room-description">{data.description}</p> : <p className="muted">Bez popisu.</p>}
             <div className="tile-links">
-              <Link to={`/rooms/${roomId}/scenario`}>{isOperator ? "Upravit scénář" : "Scénář"}</Link>
+              <Link state={{ fromRoomLink: true }} to={`/rooms/${roomId}/scenario`}>{isOperator ? "Upravit scénář" : "Scénář"}</Link>
               {data.gateway ? (
-                <Link to={`/rooms/${roomId}/game`}>Řízení hry</Link>
+                <Link state={{ fromRoomLink: true }} to={`/rooms/${roomId}/game`}>Řízení hry</Link>
               ) : (
                 <span className="link-disabled" aria-disabled="true" title="Místnost nemá gateway – hru nelze spustit.">Řízení hry</span>
               )}
