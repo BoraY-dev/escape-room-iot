@@ -18,8 +18,8 @@ export default function ScenarioSettings({ scenario, buttons = [], readOnly = fa
     if (readOnly || !limitValid || !changed || saving) return;
     const dtoIn = {};
     if (limit !== scenario.timeLimitMin) dtoIn.timeLimitMin = limit;
-    // backend tlačítko jen nastaví (zrušit ho nejde), prázdný výběr se proto neposílá
-    if (hintDeviceId && hintDeviceId !== scenario.hintDeviceId) dtoIn.hintDeviceId = hintDeviceId;
+    // prázdný výběr = bez tlačítka → null tlačítko pro nápovědu zruší
+    if (hintDeviceId !== (scenario.hintDeviceId ?? "")) dtoIn.hintDeviceId = hintDeviceId || null;
     onSave(dtoIn);
   }
 
@@ -40,11 +40,11 @@ export default function ScenarioSettings({ scenario, buttons = [], readOnly = fa
         <label className="grow">
           Tlačítko pro nápovědu
           <select
-            value={hintDeviceId} disabled={readOnly || buttons.length === 0}
+            value={hintDeviceId} disabled={readOnly || (buttons.length === 0 && !scenario.hintDeviceId)}
             title={buttons.length === 0 ? "Místnost nemá žádné tlačítko." : undefined}
             onChange={(e) => setHintDeviceId(e.target.value)}
           >
-            {!scenario.hintDeviceId && <option value="">– bez nápovědy –</option>}
+            <option value="">– bez tlačítka –</option>
             {buttons.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
           </select>
         </label>
