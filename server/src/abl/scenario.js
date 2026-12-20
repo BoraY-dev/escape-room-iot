@@ -14,6 +14,15 @@ const PUZZLE_LIMIT = 50;
 const INPUT_EVENTS = { button: ["press"], accelerometer: ["tilt", "move"], thermometer: ["temperature"] };
 const EVENTS_WITH_CONDITION = ["tilt", "temperature"];
 
+// null vypne kombinaci, 0 znamená bez časového omezení.
+const allWithinSec = integer(0, 14400).isNullable();
+
+function checkCombination(seconds, rules) {
+  if (seconds != null && rules.length < 2) {
+    throw new AppError("invalidCondition", 400, "A combination requires at least two rules.");
+  }
+}
+
 const ruleType = shape({
   trigger: shape({
     deviceId: id().isRequired(),
@@ -133,6 +142,7 @@ export const scenarioCommands = [
       name: string(1, 100).isRequired(),
       description: string(0, 2000),
       order: integer(1, 50),
+      allWithinSec,
       ruleList: array(ruleType, 1, 10).isRequired(),
     }),
     async handler(dtoIn, { session }) {
@@ -141,13 +151,14 @@ export const scenarioCommands = [
       if ((await puzzleDao.countByRoom(room._id)) >= PUZZLE_LIMIT) {
         throw new AppError("puzzleLimitExceeded", 409, "The scenario has the maximum number of puzzles.", { limit: PUZZLE_LIMIT });
       }
+      checkCombination(dtoIn.allWithinSec, dtoIn.ruleList);
       await validateRules(room._id, dtoIn.ruleList);
       const order = dtoIn.order ?? Math.min(PUZZLE_LIMIT, (await puzzleDao.maxOrder(room._id)) + 1);
       let puzzle;
       await mongoose.connection.transaction(async (tx) => {
         puzzle = await puzzleDao.create({
           venueId: session.venueId, roomId: room._id, name: dtoIn.name, description: dtoIn.description ?? "",
-          order, ruleList: toStoredRules(dtoIn.ruleList),
+          allWithinSec: dtoIn.allWithinSec, order, ruleList: toStoredRules(dtoIn.ruleList),
         }, tx);
         await scenarioDao.incrementRevision(room._id, tx);
       });
@@ -162,15 +173,18 @@ export const scenarioCommands = [
       name: string(1, 100),
       description: string(0, 2000),
       order: integer(1, 50),
+      allWithinSec,
       ruleList: array(ruleType, 1, 10),        // nahradí celý seznam pravidel
     }),
     async handler(dtoIn, { session }) {
       const puzzle = await puzzleDao.get(session.venueId, dtoIn.id);
       if (!puzzle) throw Errors.doesNotExist("puzzle", { puzzleId: dtoIn.id });
       await ensureNoGameInProgress(puzzle.roomId);
+      checkCombination(dtoIn.allWithinSec === undefined ? puzzle.allWithinSec : dtoIn.allWithinSec,
+        dtoIn.ruleList ?? puzzle.ruleList);
       if (dtoIn.ruleList) await validateRules(puzzle.roomId, dtoIn.ruleList);
       const set = {};
-      for (const key of ["name", "description", "order"]) if (dtoIn[key] !== undefined) set[key] = dtoIn[key];
+      for (const key of ["name", "description", "order", "allWithinSec"]) if (dtoIn[key] !== undefined) set[key] = dtoIn[key];
       if (dtoIn.ruleList) set.ruleList = toStoredRules(dtoIn.ruleList);
       let updated;
       await mongoose.connection.transaction(async (tx) => {

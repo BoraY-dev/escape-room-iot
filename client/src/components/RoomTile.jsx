@@ -17,7 +17,7 @@ export default function RoomTile({ room }) {
 
   return (
     <article className="card room-tile">
-      <h2><Link to={detailUrl}>{name}</Link></h2>
+      <h2><Link state={{ fromRoomLink: true }} to={detailUrl}>{name}</Link></h2>
       {description && <p className="muted room-tile-description">{description}</p>}
 
       <dl className="facts">
@@ -30,10 +30,10 @@ export default function RoomTile({ room }) {
       </dl>
 
       <div className="tile-links">
-        <Link to={detailUrl}>Detail</Link>
-        <Link to={`${detailUrl}/scenario`}>Scénář</Link>
+        <Link state={{ fromRoomLink: true }} to={detailUrl}>Detail</Link>
+        <Link state={{ fromRoomLink: true }} to={`${detailUrl}/scenario`}>Scénář</Link>
         {gateway ? (
-          <Link to={`${detailUrl}/game`}>Řízení hry</Link>
+          <Link state={{ fromRoomLink: true }} to={`${detailUrl}/game`}>Řízení hry</Link>
         ) : (
           <span className="link-disabled" aria-disabled="true" title="Místnost nemá gateway – hru nelze spustit.">Řízení hry</span>
         )}

@@ -42,6 +42,7 @@ export const puzzleDto = (p) => ({
   name: p.name,
   description: p.description ?? "",
   order: p.order,
+  ...(p.allWithinSec != null && { allWithinSec: p.allWithinSec }),
   ruleList: (p.ruleList ?? []).map((r) => ({
     trigger: { deviceId: sid(r.trigger?.deviceId), eventType: r.trigger?.eventType },
     condition: r.condition?.operator ? { operator: r.condition.operator, value: r.condition.value } : null,

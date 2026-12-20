@@ -87,6 +87,8 @@ const puzzleSchema = new Schema({
   name: { type: String, required: true, maxlength: 100 },
   description: { type: String, default: "", maxlength: 2000 },
   order: { type: Number, required: true },
+  // Bez hodnoty jsou pravidla samostatná. Nula znamená všechna bez limitu.
+  allWithinSec: { type: Number, min: 0, max: 14400 },
   ruleList: [ruleSchema],
 }, opts);
 puzzleSchema.index({ roomId: 1, order: 1 });

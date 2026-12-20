@@ -159,8 +159,31 @@ const gw = (() => {
     return { solvedNow, outputActions };
   }
 
+  // Rozpracovaný pokus je součástí hry uložené v SQLite. Limit se ověří
+  // před započtením další události, i po restartu bez připojení ke cloudu.
+  function advanceCombination(puzzle, state, deviceId, eventType, value, now) {
+    const rules = puzzle.ruleList;
+    const limit = puzzle.allWithinSec * 1000;
+    const attempt = state.attempt;
+    const expired = attempt && limit > 0 && now - attempt.start > limit;
+    if (expired) delete state.attempt;
+    const current = state.attempt ?? { start: now, hits: [] };
+    const index = rules.findIndex((r, i) => !current.hits.includes(i) &&
+      r.trigger.deviceId === deviceId && r.trigger.eventType === eventType && conditionHolds(r.condition, value));
+    if (index < 0) return expired ? "reset" : null;
+    // Jedna událost splní nejvýš jedno pravidlo. Opakování neposouvá začátek.
+    current.hits.push(index);
+    if (current.hits.length === rules.length) {
+      delete state.attempt;
+      return "solved";
+    }
+    state.attempt = current;
+    return "partial";
+  }
+
   // Výstupní akce hádanky pro ruční vyřešení s runActions
   function puzzleOutputActions(puzzle) {
+    if (puzzle?.allWithinSec != null) return puzzle.ruleList.flatMap((r) => outputActionsOf(r.actionList));
     const out = [];
     for (const rule of puzzle?.ruleList ?? []) {
       if (!(rule.actionList ?? []).some((a) => a.type === "solvePuzzle")) continue;
@@ -353,7 +376,18 @@ const gw = (() => {
     const solved = new Set(next.puzzles.filter((p) => p.state === "solved").map((p) => p.puzzleId));
     const known = new Set(next.puzzles.map((p) => p.puzzleId));
     const puzzles = (scenario.puzzleList ?? []).filter((p) => known.has(p.id));
-    const { solvedNow, outputActions } = evaluateRules(puzzles, solved, deviceId, eventType, value);
+    const independent = puzzles.filter((p) => p.allWithinSec == null);
+    const { solvedNow, outputActions } = evaluateRules(independent, solved, deviceId, eventType, value);
+    for (const puzzle of puzzles) {
+      if (puzzle.allWithinSec == null || solved.has(puzzle.id)) continue;
+      const state = next.puzzles.find((p) => p.puzzleId === puzzle.id);
+      const change = advanceCombination(puzzle, state, deviceId, eventType, value, Date.parse(nowIso));
+      if (change) result.gameChanged = true;
+      if (change === "solved") {
+        solvedNow.push(puzzle.id);
+        outputActions.push(...puzzleOutputActions(puzzle));
+      }
+    }
     for (const puzzleId of solvedNow) {
       const p = next.puzzles.find((x) => x.puzzleId === puzzleId);
       p.state = "solved";
@@ -361,7 +395,7 @@ const gw = (() => {
       result.items.push({ type: "puzzleSolved", gatewayEventId: uuid(), occurredAt: nowIso, gameId: game.gameId, puzzleId, deviceId });
     }
     result.outputActions = outputActions;
-    if (solvedNow.length) {
+    if (solvedNow.length || result.gameChanged) {
       // poslední vyřešená hádanka zastaví místní vyhodnocování (gameCompleted odvodí cloud)
       if (next.puzzles.length && next.puzzles.every((p) => p.state === "solved")) next.state = "completed";
       result.game = next;
@@ -391,6 +425,10 @@ const gw = (() => {
         return out;
       case "resumeGame":
         if (same && out.game.state === "paused") {
+          const pauseMs = Math.max(0, Date.parse(nowIso) - Date.parse(out.game.pausedAt));
+          for (const puzzle of out.game.puzzles ?? []) {
+            if (puzzle.attempt && Number.isFinite(pauseMs)) puzzle.attempt.start += pauseMs;
+          }
           const paused = out.game.pausedAt ? Math.max(0, Math.round((Date.parse(nowIso) - Date.parse(out.game.pausedAt)) / 1000)) : 0;
           Object.assign(out.game, { state: "running", pausedAt: null, pausedDurationSec: (out.game.pausedDurationSec ?? 0) + paused });
         }
@@ -402,6 +440,7 @@ const gw = (() => {
       case "unsolvePuzzle": {
         const puzzle = same && out.game.puzzles.find((x) => x.puzzleId === p.puzzleId);
         if (!puzzle) return out;
+        delete puzzle.attempt;
         if (command.type === "solvePuzzle") {
           Object.assign(puzzle, { state: "solved", solvedAt: nowIso });
           if (p.runActions) out.outputActions = puzzleOutputActions((config?.scenario?.puzzleList ?? []).find((x) => x.id === p.puzzleId));

@@ -2,7 +2,7 @@
 // scenario/get a device/list se načtou jednou a po každé změně znovu; room/get à 10 s kvůli stavu hry.
 // GameMasters jen čtou; během hry (running / paused) jsou úpravy zablokované (backend vrací gameInProgress).
 import { useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { api } from "../api/client.js";
 import { useAuth } from "../auth/AuthContext.jsx";
 import usePolling from "../hooks/usePolling.js";
@@ -39,7 +39,6 @@ export default function ScenarioEditor() {
     return (
       <AppLayout title="Místnost nenalezena" breadcrumbs={[{ label: "Místnosti", to: "/" }, { label: "Nenalezeno" }]}>
         <p>Místnost neexistuje nebo nepatří vaší provozovně.</p>
-        <Link to="/">Zpět na přehled místností</Link>
       </AppLayout>
     );
   }
