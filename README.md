@@ -59,4 +59,4 @@ cd client && npm install && npm run dev     # http://localhost:5173
 | 8 | Základní implementace IoT části | ✅ |
 | 9 | Návrh frontendu (routy, komponenty) | ✅ |
 | 10 | Základní implementace frontendu | ✅ |
-| 12 | Nasazení v cloudu | 🔶 backend i frontend nasazené (https://escape-room-iot-web.onrender.com), zbývá ověření s HW |
+| 12 | Nasazení v cloudu | ✅ Backend i frontend nasazené (https://escape-room-iot-web.onrender.com), ověřeno s Arduino Mega 2560 a dvěma gateway Node-RED, nakonfigurován autostart přes systemd. |
