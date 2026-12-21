@@ -5,9 +5,9 @@
 | Člen | Odpovědnost |
 |---|---|
 | **Bora Yildirim** | dokumentace (uuApp Framework), backend (Express.js, MongoDB), frontend (React), nasazení v cloudu, Git repozitář |
-| **David Král** | hardware: zapojení Arduino Mega 2560 se senzory, firmware IoT Node, příprava Raspberry Pi 5; v týdnu 6 bez úkolu, nová práce od dalšího milníku |
-| **Vítek Novotný** | návrh commandů webové aplikace a Application Profiles (týden 6); další práce se určí podle milníku |
-| **Lukáš** *(příjmení doplnit)* | návrh commandů pro gateway (týden 6, převzato od Davida); další práce se určí podle milníku |
+| **Lukáš Jančík** | návrh commandů pro gateway (týden 6), Node-RED flow (týden 7), GameControl (týden 10); od prosince hardware a gateway: sestava Arduina, dvě gateway v produkci, autostart, kombinace pravidel AND (milník 12) |
+| **Vítek Novotný** | návrh commandů webové aplikace a Application Profiles (týden 6), přehled a detail místnosti a editor scénáře (týden 10) |
+| ~~David Král~~ | hardware a prototyp (listopad); od konce listopadu bez odezvy, v prosinci z týmu vyřazen – jeho práci převzal Lukáš |
 
 Gateway (Node-RED) je na rozhraní obou částí – rozdělení je **návrh, k potvrzení**:
 

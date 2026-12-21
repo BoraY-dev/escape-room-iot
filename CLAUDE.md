@@ -9,7 +9,7 @@ je v `docs/uumk-map.md`.
 ## Jak se mnou pracovat (DŮLEŽITÉ)
 
 Jsem student; software (dokumentace, backend, frontend, cloud) dělám sám, hardware (IoT Node)
-dělá kolega David Král; v týmu jsou i Vítek Novotný a Lukáš – viz `docs/04-project-management.md`. Chci, aby práce šla rychle,
+a gateway od prosince dělá Lukáš Jančík (David Král byl z týmu vyřazen); v týmu je i Vítek Novotný – viz `docs/04-project-management.md`. Chci, aby práce šla rychle,
 ale zároveň se při ní **naučit, co se děje**. Proto:
 
 1. **Před každým krokem** v 1–3 větách řekni, co uděláš a proč.
@@ -117,6 +117,9 @@ Aktéři: **Provozovatel**, **Game master**, **Hráč** (jen fyzicky ovládá p�
 | Zdroj návrhu frontendu | `docs/tools/build-frontend-docs.mjs` generuje `frontend.md` i stránky uuMK (User view entry points, Routes, Components) s diagramy | Jeden zdroj pravdy pro repozitář i uuMK |
 | Základ frontendu (milník 10) | React Router 6, vlastní tenký API klient (`api.get/post`, `ApiError` s `uuAppErrorMap`), hooky `usePolling` / `useAction`, vlastní CSS bez UI knihovny; `dev:memory` zakládá demo místnost se simulovanou gateway | Málo závislostí, kolegové se nemusí učit knihovnu; demo data umožní vyvíjet všechny routy bez HW |
 | Hosting frontendu | **Render Static Site** `escape-room-iot-web` ve stejném Blueprintu (`npm ci && npm run build`, `dist`, přesměrování `/* → /index.html`, `VITE_API_URL` při buildu); CORS API jen pro adresu frontendu a `localhost:5173` (`CORS_ORIGINS`) | Zdarma, neusíná (CDN), nasazuje se z `main` jako backend; gateway CORS neomezuje (posílá bez Origin). Adresa: https://escape-room-iot-web.onrender.com |
+| Složení týmu a HW (prosinec) | David Král vyřazen (bez odezvy od konce listopadu); HW i gateway převzal Lukáš Jančík | Poslední milník bylo nutné ověřit se skutečným HW; vyučující informován |
+| Gateway v produkci | Node-RED na **PC s Linuxem** (zadání notebook povoluje), dvě gateway pro dvě místnosti, jedno Arduino přepínané panelem `gateway/prepinac.py` (systemd, přepnutí zablokované během hry); varianta pro RPi zůstává | RPi bylo u Davida; flow je stejné, mění se jen hostitel |
+| Kombinace pravidel | Hádanka může mít `allWithinSec`: všechna pravidla společně (AND), volitelně do N s od první podmínky (0 = bez limitu); vyhodnocuje gateway, pokus se ukládá ve stavu hry | Hádanky typu „dvě tlačítka zároveň“ (Lukáš, PR #8) |
 | Token gateway | V lokální SQLite (`kv`), soubor jen pro účet služby (`UMask=0077`); vlastní credentials uzel je rozšíření | Základní implementace; token se nedostane do dashboardu, logů ani fronty |
 
 ## Milníky
@@ -133,7 +136,7 @@ Aktéři: **Provozovatel**, **Game master**, **Hráč** (jen fyzicky ovládá p�
 | 8 | Základní implementace IoT části (node, gateway) | 2 | ✅ firmware 1.1 na prototypu, gateway (Node-RED) na RPi s autostartem; celá hra ověřena přes flow proti cloudu (22. 11.) |
 | 9 | Návrh frontendu (routy, komponenty) | **4** | ✅ v uuMK (User view entry points, Routes, Components), zdroj `frontend.md`; kontrola Lukášem |
 | 10 | Základní implementace frontendu | 2 | ✅ `client/` – všech 6 rout (PR #4–#6), ověřeno proti `dev:memory` za obě role (6. 12.) |
-| 12 | Nasazení aplikace v cloudu | 2 | 🔶 backend (20. 11.) i frontend (15. 12.) na Renderu – https://escape-room-iot-web.onrender.com; zbývá ověření s HW (gateway „RPi David“ offline od 22. 11.) a druhá gateway v produkci |
+| 12 | Nasazení aplikace v cloudu | 2 | ✅ backend (20. 11.) i frontend (15. 12.) na Renderu – https://escape-room-iot-web.onrender.com; celý řetězec ověřen s Arduinem a dvěma gateway v produkci, autostart přes systemd (Lukáš, PR #8–#9, 20. 12.) |
 
 Po dokončení milníku aktualizuj tuto tabulku i tabulku v `README.md`.
 
